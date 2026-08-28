@@ -1,4 +1,7 @@
 # CreditWise Loan Approval System
+## 🚀 Live Demo
+
+[Try CreditWise Loan Approval System](https://credit-wise-loan-system-production.up.railway.app/)
 
 A machine learning based loan approval prediction system that evaluates an applicant's financial, employment, personal and credit information to predict whether a loan application should be approved or rejected.
 
