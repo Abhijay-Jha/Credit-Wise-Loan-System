@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CreditWise | Loan Assessment</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="logo-area">
+            <div class="logo">C</div>
+
+            <div>
+                <h1>CreditWise</h1>
+                <p>Loan Assessment</p>
+            </div>
+        </div>
+
+
+        <nav class="navigation">
+
+            <a href="/" class="nav-item active">
+                <span>▣</span>
+                Loan Application
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <div class="model-status">
+                <span class="online-dot"></span>
+
+                <div>
+                    <strong>Model Online</strong>
+                    <small>Ready for assessment</small>
+                </div>
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN -->
+    <main class="main">
+
+        <!-- TOP -->
+        <header class="topbar">
+
+            <div>
+                <span class="top-label">NEW APPLICATION</span>
+                <h2>Assess applicant</h2>
+
+                <p>
+                    Enter the applicant's information below to evaluate
+                    their loan application.
+                </p>
+            </div>
+
+            <div class="top-status">
+                <span class="online-dot"></span>
+                Model Online
+            </div>
+
+        </header>
+
+
+        <div class="content-layout">
+
+
+            <!-- FORM AREA -->
+            <div class="form-area">
+
+                <form action="/predict" method="POST" id="loanForm">
+
+
+                    <!-- PERSONAL -->
+                    <section class="card">
+
+                        <div class="section-title">
+
+                            <span class="section-number">01</span>
+
+                            <div>
+                                <h3>Personal information</h3>
+                                <p>Basic information about the applicant</p>
+                            </div>
+
+                        </div>
+
+
+                        <div class="form-grid">
+
+                            <div class="field">
+                                <label>Age</label>
+
+                                <input
+                                    type="number"
+                                    name="Age"
+                                    placeholder="e.g. 32"
+                                    min="18"
+                                    max="100"
+                                    required>
+                            </div>
+
+
+                            <div class="field">
+                                <label>Dependents</label>
+
+                                <input
+                                    type="number"
+                                    name="Dependents"
+                                    placeholder="e.g. 1"
+                                    min="0"
+                                    required>
+                            </div>
+
+
+                            <div class="field">
+                                <label>Gender</label>
+
+                                <select name="Gender">
+                                    <option>Male</option>
+                                    <option>Female</option>
+                                </select>
+                            </div>
+
+
+                            <div class="field">
+                                <label>Marital Status</label>
+
+                                <select name="Marital_Status">
+                                    <option>Married</option>
+                                    <option>Single</option>
+                                </select>
+                            </div>
+
+
+                            <div class="field">
+                                <label>Education Level</label>
+
+                                <select name="Education_Level">
+                                    <option>Graduate</option>
+                                    <option>Not Graduate</option>
+                                </select>
+                            </div>
+
+                        </div>
+
+                    </section>
+
+
+
+                    <!-- EMPLOYMENT -->
+                    <section class="card">
+
+                        <div class="section-title">
+
+                            <span class="section-number">02</span>
+
+                            <div>
+                                <h3>Employment & income</h3>
+                                <p>Employment status and income details</p>
+                            </div>
+
+                        </div>
+
+
+                        <div class="form-grid">
+
+                            <div class="field">
+                                <label>Employment Status</label>
+
+                                <select name="Employment_Status">
+                                    <option>Salaried</option>
+                                    <option>Self-employed</option>
+                                    <option>Unemployed</option>
+                                    <option>Contract</option>
+                                </select>
+                            </div>
+
+
+                            <div class="field">
+                                <label>Employer Category</label>
+
+                                <select name="Employer_Category">
+                                    <option>Private</option>
+                                    <option>Government</option>
+                                    <option>MNC</option>
+                                    <option>Self</option>
+                                    <option>Unemployed</option>
+                                </select>
+                            </div>
+
+
+                            <div class="field">
+                                <label>Applicant Income</label>
+
+                                <div class="input-prefix">
+                                    <span>₹</span>
+
+                                    <input
+                                        type="number"
+                                        name="Applicant_Income"
+                                        placeholder="15,000"
+                                        min="0"
+                                        required>
+                                </div>
+                            </div>
+
+
+                            <div class="field">
+                                <label>Coapplicant Income</label>
+
+                                <div class="input-prefix">
+                                    <span>₹</span>
+
+                                    <input
+                                        type="number"
+                                        name="Coapplicant_Income"
+                                        placeholder="5,000"
+                                        min="0"
+                                        required>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </section>
+
+
+
+                    <!-- FINANCIAL -->
+                    <section class="card">
+
+                        <div class="section-title">
+
+                            <span class="section-number">03</span>
+
+                            <div>
+                                <h3>Financial profile</h3>
+                                <p>Credit and existing financial obligations</p>
+                            </div>
+
+                        </div>
+
+
+                        <div class="form-grid">
+
+                            <div class="field">
+                                <label>Credit Score</label>
+
+                                <input
+                                    type="number"
+                                    name="Credit_Score"
+                                    placeholder="e.g. 750"
+                                    min="300"
+                                    max="900"
+                                    required>
+                            </div>
+
+
+                            <div class="field">
+                                <label>Existing Loans</label>
+
+                                <input
+                                    type="number"
+                                    name="Existing_Loans"
+                                    placeholder="e.g. 1"
+                                    min="0"
+                                    required>
+                            </div>
+
+
+                            <div class="field">
+                                <label>DTI Ratio</label>
+
+                                <input
+                                    type="number"
+                                    name="DTI_Ratio"
+                                    placeholder="e.g. 0.25"
+                                    step="0.01"
+                                    min="0"
+                                    required>
+                            </div>
+
+
+                            <div class="field">
+                                <label>Savings</label>
+
+                                <div class="input-prefix">
+                                    <span>₹</span>
+
+                                    <input
+                                        type="number"
+                                        name="Savings"
+                                        placeholder="25,000"
+                                        min="0"
+                                        required>
+                                </div>
+                            </div>
+
+
+                            <div class="field">
+                                <label>Collateral Value</label>
+
+                                <div class="input-prefix">
+                                    <span>₹</span>
+
+                                    <input
+                                        type="number"
+                                        name="Collateral_Value"
+                                        placeholder="50,000"
+                                        min="0"
+                                        required>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </section>
+
+
+
+                    <!-- LOAN -->
+                    <section class="card">
+
+                        <div class="section-title">
+
+                            <span class="section-number">04</span>
+
+                            <div>
+                                <h3>Loan details</h3>
+                                <p>Information about the requested loan</p>
+                            </div>
+
+                        </div>
+
+
+                        <div class="form-grid">
+
+                            <div class="field">
+                                <label>Loan Amount</label>
+
+                                <div class="input-prefix">
+                                    <span>₹</span>
+
+                                    <input
+                                        type="number"
+                                        name="Loan_Amount"
+                                        id="loanAmount"
+                                        placeholder="20,000"
+                                        min="1"
+                                        required>
+                                </div>
+                            </div>
+
+
+                            <div class="field">
+                                <label>Loan Term</label>
+
+                                <div class="input-suffix">
+
+                                    <input
+                                        type="number"
+                                        name="Loan_Term"
+                                        id="loanTerm"
+                                        placeholder="60"
+                                        min="1"
+                                        required>
+
+                                    <span>months</span>
+
+                                </div>
+                            </div>
+
+
+                            <div class="field">
+                                <label>Loan Purpose</label>
+
+                                <select
+                                    name="Loan_Purpose"
+                                    id="loanPurpose">
+
+                                    <option>Home</option>
+                                    <option>Car</option>
+                                    <option>Education</option>
+                                    <option>Personal</option>
+                                    <option>Business</option>
+
+                                </select>
+                            </div>
+
+
+                            <div class="field">
+                                <label>Property Area</label>
+
+                                <select
+                                    name="Property_Area"
+                                    id="propertyArea">
+
+                                    <option>Urban</option>
+                                    <option>Semiurban</option>
+                                    <option>Rural</option>
+
+                                </select>
+                            </div>
+
+                        </div>
+
+                    </section>
+
+
+
+                    <!-- BUTTON -->
+                    <div class="form-actions">
+
+                        <button
+                            type="reset"
+                            class="reset-btn">
+
+                            Clear form
+
+                        </button>
+
+
+                        <button
+                            type="submit"
+                            class="assess-btn">
+
+                            Assess Application
+
+                            <span>→</span>
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+
+
+            <!-- RIGHT SUMMARY -->
+            <aside class="summary">
+
+
+                <!-- APPLICATION SUMMARY -->
+                <div class="summary-card">
+
+                    <div class="summary-header">
+
+                        <div>
+                            <span class="summary-label">
+                                APPLICATION
+                            </span>
+
+                            <h3>Loan Summary</h3>
+                        </div>
+
+                        <div class="summary-icon">
+                            ₹
+                        </div>
+
+                    </div>
+
+
+                    <div class="requested">
+
+                        <span>Requested amount</span>
+
+                        <strong id="summaryAmount">
+                            ₹0
+                        </strong>
+
+                    </div>
+
+
+                    <div class="summary-row">
+
+                        <span>Loan purpose</span>
+
+                        <strong id="summaryPurpose">
+                            Home
+                        </strong>
+
+                    </div>
+
+
+                    <div class="summary-row">
+
+                        <span>Loan term</span>
+
+                        <strong id="summaryTerm">
+                            —
+                        </strong>
+
+                    </div>
+
+
+                    <div class="summary-row">
+
+                        <span>Property area</span>
+
+                        <strong id="summaryArea">
+                            Urban
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- CREDIT PROFILE -->
+                <div class="summary-card">
+
+                    <div class="summary-header">
+
+                        <div>
+                            <span class="summary-label">
+                                CREDIT PROFILE
+                            </span>
+
+                            <h3>Applicant score</h3>
+                        </div>
+
+                        <div class="check-icon">
+                            ✓
+                        </div>
+
+                    </div>
+
+
+                    <div class="credit-score">
+
+                        {% if credit_score %}
+
+                            <strong>{{ credit_score }}</strong>
+
+                        {% else %}
+
+                            <strong>—</strong>
+
+                        {% endif %}
+
+                        <span>Credit Score</span>
+
+                    </div>
+
+
+                    <div class="score-line">
+
+                        <div
+                            class="score-fill"
+                            id="scoreFill">
+                        </div>
+
+                    </div>
+
+
+                    <p class="small-text">
+                        Credit score is considered together with
+                        the applicant's financial profile.
+                    </p>
+
+                </div>
+
+
+
+                <!-- RESULT -->
+                {% if prediction %}
+
+                <div class="result-card {{ result_type }}">
+
+                    <div class="result-top">
+
+                        {% if result_type == "approved" %}
+
+                            <div class="result-icon">
+                                ✓
+                            </div>
+
+                        {% else %}
+
+                            <div class="result-icon">
+                                ×
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <span class="summary-label">
+                        MODEL ASSESSMENT
+                    </span>
+
+
+                    <h3>
+                        {{ prediction }}
+                    </h3>
+
+
+                    {% if result_type == "approved" %}
+
+                    <p>
+                        The model predicts that this application
+                        meets the approval criteria.
+                    </p>
+
+                    {% else %}
+
+                    <p>
+                        The model predicts that this application
+                        does not meet the approval criteria.
+                    </p>
+
+                    {% endif %}
+
+                </div>
+
+                {% else %}
+
+                <div class="result-card waiting">
+
+                    <div class="result-icon">
+                        ✓
+                    </div>
+
+                    <span class="summary-label">
+                        MODEL ASSESSMENT
+                    </span>
+
+                    <h3>
+                        Ready to assess
+                    </h3>
+
+                    <p>
+                        Complete the application and click
+                        <strong>Assess Application</strong>.
+                    </p>
+
+                </div>
+
+                {% endif %}
+
+
+
+                <!-- DISCLAIMER -->
+                <div class="disclaimer">
+
+                    <span>ⓘ</span>
+
+                    <p>
+                        This assessment is generated by a machine
+                        learning model and should be reviewed by
+                        an authorized loan officer.
+                    </p>
+
+                </div>
+
+
+            </aside>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+
+<script>
+
+    const amount = document.getElementById("loanAmount");
+    const term = document.getElementById("loanTerm");
+    const purpose = document.getElementById("loanPurpose");
+    const area = document.getElementById("propertyArea");
+
+    const summaryAmount =
+        document.getElementById("summaryAmount");
+
+    const summaryTerm =
+        document.getElementById("summaryTerm");
+
+    const summaryPurpose =
+        document.getElementById("summaryPurpose");
+
+    const summaryArea =
+        document.getElementById("summaryArea");
+
+
+    function updateSummary() {
+
+        if (amount.value) {
+
+            const value =
+                Number(amount.value).toLocaleString("en-IN");
+
+            summaryAmount.innerText = "₹" + value;
+
+        } else {
+
+            summaryAmount.innerText = "₹0";
+
+        }
+
+
+        summaryTerm.innerText =
+            term.value ? term.value + " months" : "—";
+
+
+        summaryPurpose.innerText =
+            purpose.value;
+
+
+        summaryArea.innerText =
+            area.value;
+
+    }
+
+
+    amount.addEventListener("input", updateSummary);
+    term.addEventListener("input", updateSummary);
+    purpose.addEventListener("change", updateSummary);
+    area.addEventListener("change", updateSummary);
+
+
+    updateSummary();
+
+
+    /* CREDIT SCORE BAR */
+
+    const creditInput =
+        document.querySelector(
+            'input[name="Credit_Score"]'
+        );
+
+    const scoreFill =
+        document.getElementById("scoreFill");
+
+
+    if (creditInput && scoreFill) {
+
+        creditInput.addEventListener(
+            "input",
+            function () {
+
+                let score =
+                    Number(this.value);
+
+                if (score < 300)
+                    score = 300;
+
+                if (score > 900)
+                    score = 900;
+
+                let percentage =
+                    ((score - 300) / 600) * 100;
+
+                scoreFill.style.width =
+                    percentage + "%";
+
+            }
+        );
+
+    }
+
+</script>
+
+</body>
+</html>
